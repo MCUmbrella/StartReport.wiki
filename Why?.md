@@ -1,0 +1,3 @@
+Sometimes the power goes out at my house. Although my server is connected to UPS but I'm out of town most of the time. So if my friends or family don't pay the electricity bill within about 2 hours, the UPS can't save the server.<br>
+This created a situation where the server went through a power outage and reboot but I didn't know about it yet so I created StartReport to let the server to send me an email every time it starts. Then I realized I could do more with it so I added more options to it.<br>
+StartReport was completely inspired by my life so I don't know if anyone else has made anything similar to this.
