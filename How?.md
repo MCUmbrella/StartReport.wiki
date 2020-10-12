@@ -1,0 +1,1 @@
+Like other Java console programs you just need to run it with "java -jar". If you have more than 1 thing to do with it you can make another config file and run it with -c option to let it use the specified config to do different things. Again, anything is nicely written in "README.md". Have a look of it.
