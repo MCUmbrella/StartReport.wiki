@@ -1,4 +1,4 @@
-### The startup script used by my server(in /etc/init.d):
+### The startup script used by my server(/etc/init.d/srp):
 `#!/bin/sh -e`<br>
 `### BEGIN INIT INFO`<br>
 `# Provides:          mcu`<br>
@@ -9,6 +9,7 @@
 `# Short-Description: StartReport`<br>
 `### END INIT INFO`<br>
 `cd /root/startreport/ && java -jar ./startreport.jar`<br>
+After creating this file run Linux command `systemctl daemon-reload; systemctl enable srp`.<br>
 If system startup completed it will send a mail to you.<br>
 Mail body in cfg.properties:<br>
 body=`<div style="background-color:#655DD5;text-align:center;color:#FFFFFF;font-family:'Arial';"><h3>Server started.</h3><h4>File: /var/log/boot.log</h4><p>Powered by&nbsp;<b><a href="https://github.com/MCUmbrella/StartReport" style="color:#00ffff;">StartReport</a><b></p></div>`
