@@ -1,21 +1,52 @@
-### The startup script used by my server(/etc/init.d/srp):
-`#!/bin/sh -e`<br>
-`### BEGIN INIT INFO`<br>
-`# Provides:          mcu`<br>
-`# Required-Start:    $network $local_fs`<br>
-`# Required-Stop:     $network $local_fs`<br>
-`# Default-Start:     2 3 4 5`<br>
-`# Default-Stop:      0 1 6`<br>
-`# Short-Description: StartReport`<br>
-`### END INIT INFO`<br>
-`cd /root/startreport/ && java -jar ./startreport.jar`<br>
-After creating this file run Linux command `systemctl daemon-reload; systemctl enable srp`.<br>
+# These are some ways to use StartReport:
+## Send Mail When Boot Completed
+Linux service script: `/etc/init.d/srp`
+```shell
+  #!/bin/sh -e
+  ### BEGIN INIT INFO
+  # Provides:          mcu
+  # Required-Start:    $network $local_fs
+  # Required-Stop:     $network $local_fs
+  # Default-Start:     2 3 4 5
+  # Default-Stop:      0 1 6
+  # Short-Description: StartReport
+  ### END INIT INFO
+  cd /root/startreport/ && java -jar ./startreport.jar
+```
+
+After creating/editing this file run Linux command:
+
+```shell
+  systemctl daemon-reload
+  systemctl enable srp
+```
+
 If system startup completed it will send a mail to you.<br>
-Mail body in cfg.properties:<br>
-body=`<div style="background-color:#655DD5;text-align:center;color:#FFFFFF;font-family:'Arial';"><h3>Server started.</h3><h4>File: /var/log/boot.log</h4><p>Powered by&nbsp;<b><a href="https://github.com/MCUmbrella/StartReport" style="color:#00ffff;">StartReport</a><b></p></div>`
-<br>
-### Use it in MC server:<br>
-`java -Xmx2048M -Xms2048M -jar Mohist-4503847-server.jar || java -jar startreport.jar -c=error.properties`<br>
+Example mail body in cfg.properties:
+
+```html
+  body=<div style="background-color:#655DD5;text-align:center;color:#FFFFFF;font-family:'Arial';"><h3>System boot completed.</h3><h4>File: {FILE}</h4><p>Powered by&nbsp;<b><a href="https://github.com/MCUmbrella/StartReport" style="color:#00ffff;">StartReport</a><b></p></div>
+```
+Don't forget to specify file and configure mail server.
+
+## Handling MC Server Crashes
+Server startup script: `/mcserver/run.sh`
+```shell
+  #! /bin/bash
+  cd /mcserver/
+  mv crash-reports/* crash-reports.OLD/
+  while true
+  do
+    java -Xms2G -Xmx2G -jar Mohist-4503847-server.jar nogui || (echo Crashed. && tar -cJvf /mcserver/crash.tar.xz logs/latest.log crash-reports && java -jar startreport6.jar -c=error.properties && rm -f /mcserver/crash.tar.xz)
+    echo Reatart in 5 seconds.
+    sleep 5s
+  done
+```
+
 If server crashed it will send a mail to you.<br>
-Mail body in error.properties:<br>
-body=`<div style="background-color:#AA0000;text-align:center;color:#FFFFFF;font-family:'Arial';"><h3>Server stopped with error status</h3><h4>File: /mcserver/3/logs/latest.log</h4><p>Powered by&nbsp;<b><a href="https://github.com/MCUmbrella/StartReport" style="color:#FFFFFF;">StartReport</a><b></p></div>`
+Example mail body in error.properties:
+
+```html
+body=<div style="background-color:#AA0000;text-align:center;color:#FFFFFF;font-family:'Arial';"><h3>Server stopped with error status</h3><h4>At {DATE}</h4><h4>File: {FILE}</h4><p>Powered by&nbsp;<b><a href="https://github.com/MCUmbrella/StartReport" style="color:#FFFFFF;">StartReport</a><b></p></div>
+```
+Don't forget to specify file and configure mail server.
